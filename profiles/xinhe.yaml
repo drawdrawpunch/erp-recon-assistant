@@ -33,3 +33,5 @@ bank:
     - "SR\\d{8}"
     - "部分款"
     - "尾款"
+
+customers_file: profiles/xinhe_customers.yaml

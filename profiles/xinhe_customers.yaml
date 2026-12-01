@@ -1,0 +1,84 @@
+# 鑫和五金的客戶主檔（虛構）：正式名稱與銀行可能出現的別名（英文戶名等）。
+# 中文簡稱不用列，程式會用模糊比對處理。
+# 有 6 家客戶主檔裡還沒有英文戶名，這些款項會進「待人確認」，由 AI 提議別名、人確認後補進來。
+customers:
+  - name: 鑫源精密工業股份有限公司
+    aliases: ["XIN YUAN PRECISION"]
+  - name: 建昇機械有限公司
+    aliases: ["JIAN SHENG MACHINERY"]
+  - name: 昌鴻五金行
+    aliases: ["CHANG HONG HARDWARE"]
+  - name: 富鈺實業有限公司
+    aliases: ["FU YU INDUSTRIAL"]
+  - name: 聯毅金屬股份有限公司
+    aliases: ["LIAN YI METAL"]
+  - name: 宏泰工程行
+    aliases: ["HONG TAI ENGINEERING"]
+  - name: 協益機電有限公司
+    aliases: ["XIE YI ELECTRIC"]
+  - name: 全興營造有限公司
+    aliases: ["QUAN XING CONSTRUCTION"]
+  - name: 冠億企業社
+    aliases: ["GUAN YI ENTERPRISE"]
+  - name: 正岱貿易有限公司
+    aliases: ["ZHENG DAI TRADING"]
+  - name: 台鋒工具股份有限公司
+    aliases: ["TAI FENG TOOLS"]
+  - name: 晟豐機械有限公司
+    aliases: ["SHENG FENG MACHINERY"]
+  - name: 弘揚鋼鐵股份有限公司
+    aliases: ["HONG YANG STEEL"]
+  - name: 佳碩五金有限公司
+    aliases: ["JIA SHUO HARDWARE"]
+  - name: 東陞實業有限公司
+    aliases: ["DONG SHENG INDUSTRIAL"]
+  - name: 坤成水電行
+    aliases: ["KUN CHENG PLUMBING"]
+  - name: 盛達模具有限公司
+    aliases: ["SHENG DA MOLD"]
+  - name: 鉅鑫螺絲股份有限公司
+    aliases: ["JU XIN SCREW"]
+  - name: 瑞昌企業社
+    aliases: ["RUI CHANG ENTERPRISE"]
+  - name: 志成鐵工廠
+    aliases: ["ZHI CHENG IRON WORKS"]
+  - name: 和興門窗有限公司
+    aliases: ["HE XING WINDOWS"]
+  - name: 祥益汽車材料行
+    aliases: ["XIANG YI AUTO PARTS"]
+  - name: 永裕機電工程有限公司
+    aliases: ["YONG YU M&E ENGINEERING"]
+  - name: 長盈精密股份有限公司
+    aliases: ["CHANG YING PRECISION"]
+  - name: 立德五金有限公司
+    aliases: ["LI DE HARDWARE"]
+  - name: 銓泰工業股份有限公司
+    aliases: ["QUAN TAI INDUSTRIAL"]
+  - name: 金鼎輪業有限公司
+    aliases: ["JIN DING WHEEL"]
+  - name: 福隆建材行
+    aliases: ["FU LONG BUILDING MATERIALS"]
+  - name: 大展機械股份有限公司
+    aliases: ["DA ZHAN MACHINERY"]
+  - name: 信昌鋁業有限公司
+    aliases: ["XIN CHANG ALUMINUM"]
+  - name: 新益工具行
+    aliases: ["XIN YI TOOLS"]
+  - name: 嘉豐自動化有限公司
+    aliases: ["JIA FENG AUTOMATION"]
+  - name: 億昇鋼構股份有限公司
+    aliases: ["YI SHENG STEEL STRUCTURE"]
+  - name: 順發水電材料行
+    aliases: ["SHUN FA PLUMBING SUPPLY"]
+  - name: 泓毅精機有限公司
+    aliases: []   # 主檔沒有英文戶名
+  - name: 統順五金企業社
+    aliases: []   # 主檔沒有英文戶名
+  - name: 千禾營造股份有限公司
+    aliases: []   # 主檔沒有英文戶名
+  - name: 合昌鈑金工廠
+    aliases: []   # 主檔沒有英文戶名
+  - name: 豐群機械有限公司
+    aliases: []   # 主檔沒有英文戶名
+  - name: 華聚實業有限公司
+    aliases: []   # 主檔沒有英文戶名
