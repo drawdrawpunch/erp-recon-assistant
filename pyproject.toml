@@ -1,0 +1,18 @@
+[project]
+name = "erp-recon-assistant"
+version = "0.1.0"
+description = "台灣中小企業 ERP 匯出檔 × 銀行對帳單的對帳助手：AI 負責理解，程式負責計算"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.1",
+    "openpyxl>=3.1",
+    "rapidfuzz>=3.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
