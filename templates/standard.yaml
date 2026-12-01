@@ -1,0 +1,23 @@
+# 標準版對帳報表：給會計看的完整版本
+# 換報表格式只要改這個檔案（或新增一個模板），不用改程式。
+#
+# 每個工作表：
+#   source   資料來源（summary / pending / matches / audit / customers）
+#   title    工作表名稱
+#   columns  要顯示的欄位與順序（可用欄位見 recon/report.py 的 COLUMNS）
+#   sort_by  排序欄位（可省略）
+
+name: 標準版
+sheets:
+  - source: summary
+    title: 對帳總覽
+  - source: pending
+    title: 待人確認
+    columns: [類型, 單號／序號, 日期, 客戶／付款人, 金額, 程式判斷, AI 推測, 建議下一步]
+    sort_by: [類型, 日期]
+  - source: matches
+    title: 配對明細
+    columns: [配對編號, 規則, 信心, ERP 單號, 單據日期, 客戶, 應收金額, 銀行序號, 入帳日, 銀行備註, 入帳金額, 差額, 判斷依據]
+  - source: audit
+    title: 稽核紀錄
+    columns: [來源, 單號／序號, 原始檔案, 原始列號, 原始內容, 標準化名稱, 金額, 處理結果, 配對編號, 規則]

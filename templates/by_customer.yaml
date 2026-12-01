@@ -1,0 +1,15 @@
+# 客戶別版本：給老闆或業務看，重點是「哪些客戶還欠錢」
+# 和標準版用同一支程式，只是選了不同的工作表、欄位和排序。
+
+name: 客戶別
+sheets:
+  - source: summary
+    title: 對帳總覽
+  - source: customers
+    title: 客戶別應收
+    columns: [客戶, 本月應收, 已收（自動配對）, 未入帳, 未入帳筆數]
+    sort_by: [-未入帳]
+  - source: pending
+    title: 待追蹤
+    columns: [客戶／付款人, 類型, 單號／序號, 日期, 金額, 建議下一步]
+    sort_by: [客戶／付款人, 日期]
