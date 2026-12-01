@@ -1,0 +1,35 @@
+# 鑫和五金有限公司（虛構）的欄位對應設定
+# 換一家公司：複製這個檔案，只改右邊的欄位名稱與格式，不用改程式。
+
+company: 鑫和五金有限公司
+
+erp:
+  file: data/sample/erp_export.xlsx
+  header_marker: 單據號碼          # 含有這個字的那一列就是表頭（前面的報表標題會自動略過）
+  columns:                        # 標準欄位: 原始欄位名稱
+    doc_id: 單據號碼
+    date: 單據日期
+    counterparty: 客戶名稱
+    amount: 含稅小計
+    memo: 備註
+  date_formats: [roc, "%Y/%m/%d"]  # roc = 民國年，例如 115/11/03
+  skip_doc_ids: [合計, 小計, 總計]   # 這些是報表的合計列，不是資料
+  exclude_memo: [作廢]             # 有效但不參與對帳的資料，會列在 excluded 清單
+
+bank:
+  file: data/sample/bank_statement.csv
+  encoding: cp950                 # 台灣銀行常見的 Big5 編碼
+  header_marker: 交易日
+  columns:
+    doc_id: 序號
+    date: 交易日
+    credit: 存入
+    debit: 支出
+    memo: 備註
+    summary: 摘要
+  date_formats: [roc]
+  counterparty_from: memo         # 銀行沒有客戶欄位，從備註取出付款人
+  memo_noise:                     # 從備註取付款人時要去掉的東西（正規表示式）
+    - "SR\\d{8}"
+    - "部分款"
+    - "尾款"

@@ -1,0 +1,35 @@
+# 立泰塑膠有限公司（虛構）的欄位對應設定
+# 和 xinhe.yaml 用同一支程式，只是欄位名稱、日期格式、編碼不同。
+
+company: 立泰塑膠有限公司
+
+erp:
+  file: data/sample/variant_b/erp_export.xlsx
+  header_marker: Invoice No
+  columns:
+    doc_id: Invoice No
+    date: Date
+    counterparty: Customer
+    amount: Amount
+    memo: Note
+  date_formats: ["%d-%m-%Y"]
+  skip_doc_ids: []
+  exclude_memo: []
+
+bank:
+  file: data/sample/variant_b/bank_statement.csv
+  encoding: utf-8
+  header_marker: Txn ID
+  columns:
+    doc_id: Txn ID
+    date: Txn Date
+    credit: Credit
+    debit: Debit
+    memo: Reference
+    summary: Description
+  date_formats: ["%Y-%m-%d"]
+  counterparty_from: memo
+  memo_noise:
+    - "INV\\d{8}"
+    - "部分款"
+    - "尾款"
