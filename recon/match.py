@@ -73,7 +73,8 @@ class NameResolver:
         if not s:
             return None, "備註沒有付款人"
         if s in self.alias:
-            return self.alias[s], f"客戶主檔別名「{s}」"
+            kind = "客戶正式名稱" if self.alias[s] == s else "客戶主檔別名"
+            return self.alias[s], f"{kind}「{s}」"
         if len(s) >= 10:
             hits = {v for k, v in self.alias.items() if k.startswith(s)}
             if len(hits) == 1:
