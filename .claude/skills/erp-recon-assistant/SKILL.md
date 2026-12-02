@@ -22,7 +22,7 @@ description: 台灣中小企業 ERP 匯出檔與銀行對帳單的對帳助手�
 
 使用者給了一家新公司的 ERP 匯出檔或銀行對帳單時：
 
-1. 執行 `python skill/scripts/peek.py <檔案>`，看前 10 列、表頭位置與編碼。只看這些，不要讀整份檔案。
+1. 執行 `python .claude/skills/erp-recon-assistant/scripts/peek.py <檔案>`，看前 10 列、表頭位置與編碼。只看這些，不要讀整份檔案。
 2. 參考 `profiles/xinhe.yaml` 的格式，草擬 `profiles/<公司代號>.yaml`：
    - `header_marker`：表頭列裡一個獨特的欄位名稱
    - `columns`：標準欄位（doc_id、date、counterparty、amount、memo；銀行改成 credit、debit、summary）對應的原始欄位名稱
@@ -30,14 +30,14 @@ description: 台灣中小企業 ERP 匯出檔與銀行對帳單的對帳助手�
    - `encoding`：CSV 用 peek 回報的編碼
    - `skip_doc_ids`／`exclude_memo`：合計列、作廢單等
 3. 把草稿與你的判斷理由給使用者看，**特別標出你不確定的欄位**（例如「含稅小計」與「未稅金額」該用哪個）。
-4. 使用者同意後存檔，執行 `python skill/scripts/validate_profile.py profiles/<公司代號>.yaml`。
+4. 使用者同意後存檔，執行 `python .claude/skills/erp-recon-assistant/scripts/validate_profile.py profiles/<公司代號>.yaml`。
 5. 把驗證結果原樣給使用者看：筆數、金額合計、日期範圍、無法解析的列。請使用者對照 ERP 系統的報表合計，確認金額一致。驗證失敗就依錯誤訊息修改，不要猜。
 
 ## 工作 B：待確認項目的推測與別名提議
 
 對帳跑完後：
 
-1. 執行 `python skill/scripts/pending.py --profile <代號>`，取得待確認清單與程式找到的候選。
+1. 執行 `python .claude/skills/erp-recon-assistant/scripts/pending.py --profile <代號>`，取得待確認清單與程式找到的候選。
 2. 先找**別名**：銀行備註的英文戶名或簡稱，如果能合理對應到「客戶主檔中沒有別名的客戶」（例如英文拼音對得上中文名稱），而且程式候選也指向同一家客戶，就提議新增別名。
 3. 對每一筆待確認項目寫一則說明：
    - `reason`：最可能的原因，一句話，要引用你看到的依據（候選、備註、日期）
@@ -48,9 +48,9 @@ description: 台灣中小企業 ERP 匯出檔與銀行對帳單的對帳助手�
    - **別名提議表**：銀行寫法 → 客戶 → 依據。逐一詢問是否同意。
    - **說明清單**：每筆一行。
 5. 使用者同意的別名，逐一執行：
-   `python skill/scripts/add_alias.py --profile <代號> --customer <主檔正式名稱> --alias "<銀行寫法>"`
+   `python .claude/skills/erp-recon-assistant/scripts/add_alias.py --profile <代號> --customer <主檔正式名稱> --alias "<銀行寫法>"`
 6. 說明存成 JSON 草稿（格式見 `save_notes.py` 開頭），執行
-   `python skill/scripts/save_notes.py --profile <代號> --notes <草稿路徑>`。檢查失敗就修正後重試。
+   `python .claude/skills/erp-recon-assistant/scripts/save_notes.py --profile <代號> --notes <草稿路徑>`。檢查失敗就修正後重試。
 7. 重新執行 `python -m eval.evaluate --profile <代號>`（有標準答案時）或 `python -m recon.match --profile <代號>`，
    告訴使用者新增別名前後，自動配對數與待確認數的變化。
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skill" / "scripts"))
+sys.path.insert(0, str(ROOT / ".claude" / "skills" / "erp-recon-assistant" / "scripts"))
 
 from add_alias import add_alias  # noqa: E402
 from pending import collect  # noqa: E402
@@ -55,7 +55,7 @@ def test_validate_profile_catches_swapped_day_and_month(tmp_path):
     profile["customers_file"] = str(ROOT / profile["customers_file"])
     path = tmp_path / "wrong.yaml"
     path.write_text(yaml.safe_dump(profile, allow_unicode=True), encoding="utf-8")
-    out = subprocess.run([sys.executable, "skill/scripts/validate_profile.py", str(path)],
+    out = subprocess.run([sys.executable, ".claude/skills/erp-recon-assistant/scripts/validate_profile.py", str(path)],
                          cwd=ROOT, capture_output=True, text=True)
     assert out.returncode != 0
     assert "日、月順序設反" in out.stdout

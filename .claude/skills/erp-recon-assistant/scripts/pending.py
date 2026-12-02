@@ -1,7 +1,7 @@
 """列出待人確認的項目，並附上程式找到的「附近候選」，供 AI 推測原因。只讀不改。
 
-    python skill/scripts/pending.py --profile xinhe            # 給人看的 Markdown
-    python skill/scripts/pending.py --profile xinhe --json     # 給程式讀的 JSON
+    python .claude/skills/erp-recon-assistant/scripts/pending.py --profile xinhe            # 給人看的 Markdown
+    python .claude/skills/erp-recon-assistant/scripts/pending.py --profile xinhe --json     # 給程式讀的 JSON
 
 候選是用確定性規則找的（金額相同、差匯費、或兩筆加總），不代表一定是答案。
 """

@@ -143,12 +143,14 @@ python -m eval.evaluate --profile xinhe
 
 ## Claude Skill：AI 只負責理解
 
-[`skill/SKILL.md`](skill/SKILL.md) 讓 Claude 在兩個地方幫忙，其他一律交給程式：
+[`SKILL.md`](.claude/skills/erp-recon-assistant/SKILL.md) 讓 Claude 在兩個地方幫忙，其他一律交給程式：
 
 | 工作 | AI 做什麼 | 程式／人守住什麼 |
 |---|---|---|
 | A. 新公司欄位對應 | 看檔案前幾列，草擬設定檔並說明判斷理由 | `validate_profile.py` 實際清理一次，回報筆數、金額、日期範圍；日月顛倒等錯誤會被擋下 |
 | B. 待確認項目 | 從英文拼音與候選推測戶名、提議客戶別名、為每筆寫「推測原因」與「建議下一步」 | 別名要人逐一同意才寫入；說明經 `save_notes.py` 檢查，不能新增配對或改金額 |
+
+**使用方式**：用 [Claude Code](https://claude.com/claude-code) 打開這個專案，Skill 會自動載入。直接用中文說「幫我看鑫和五金還有哪些款項沒對上」或「這是新公司的 ERP 匯出檔，幫我建設定檔」即可。
 
 實際操作一次的結果（完整紀錄見 [`docs/demo-session.md`](docs/demo-session.md)）：
 

@@ -1,6 +1,6 @@
 """檢查並儲存 AI 寫的例外說明。說明只能是文字，不能改動任何配對或金額。
 
-    python skill/scripts/save_notes.py --profile xinhe --notes draft.json
+    python .claude/skills/erp-recon-assistant/scripts/save_notes.py --profile xinhe --notes draft.json
 
 draft.json 格式（陣列）：
     [{"doc_id": "B00320", "reason": "……", "next_step": "……"}]

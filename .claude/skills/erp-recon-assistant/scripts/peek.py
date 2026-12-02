@@ -1,7 +1,7 @@
 """看一眼新檔案：前幾列原始內容、可能的表頭列、可讀的編碼。只讀不改。
 
-    python skill/scripts/peek.py path/to/file.xlsx
-    python skill/scripts/peek.py path/to/bank.csv --rows 12
+    python .claude/skills/erp-recon-assistant/scripts/peek.py path/to/file.xlsx
+    python .claude/skills/erp-recon-assistant/scripts/peek.py path/to/bank.csv --rows 12
 """
 import argparse
 import csv

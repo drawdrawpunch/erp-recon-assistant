@@ -1,6 +1,6 @@
 # Skill 實際操作紀錄（2026-12-02）
 
-這份紀錄是照 [`skill/SKILL.md`](../skill/SKILL.md) 實際跑一次的過程。AI 角色由 Claude 擔任；
+這份紀錄是照 [`SKILL.md`](../.claude/skills/erp-recon-assistant/SKILL.md) 實際跑一次的過程。AI 角色由 Claude 擔任；
 「人確認」的步驟是專案作者本人實際做的決定，不是模擬。
 
 ---
@@ -10,7 +10,7 @@
 **1. 先看檔案，不讀全部**
 
 ```
-$ python skill/scripts/peek.py data/sample/variant_b/erp_export.xlsx --rows 4
+$ python .claude/skills/erp-recon-assistant/scripts/peek.py data/sample/variant_b/erp_export.xlsx --rows 4
 檔案：erp_export.xlsx（Excel）
 第  1 列：['Invoice No', 'Date', 'Customer', 'Amount', 'Note']  ← 可能是表頭
 第  2 列：['INV26110001', '02-11-2026', '瑞昌企業社', 31500, '11月保養費']
@@ -25,7 +25,7 @@ $ python skill/scripts/peek.py data/sample/variant_b/erp_export.xlsx --rows 4
 **3. 程式驗證**
 
 ```
-$ python skill/scripts/validate_profile.py litai_draft.yaml
+$ python .claude/skills/erp-recon-assistant/scripts/validate_profile.py litai_draft.yaml
 ✓ 立泰塑膠有限公司
   ERP：有效 200 筆、排除 0 筆、無法解析 0 筆，金額合計 6,046,810 元
   ERP 日期範圍：2026-11-02 ～ 2026-11-27
@@ -52,7 +52,7 @@ $ python skill/scripts/validate_profile.py litai_draft.yaml
 **1. 程式列出待確認清單與候選**（節錄）
 
 ```
-$ python skill/scripts/pending.py --profile xinhe
+$ python .claude/skills/erp-recon-assistant/scripts/pending.py --profile xinhe
 - B00320 2026-11-19 38,657 元，備註「TONG SHUN HARDWARE」— 不在客戶主檔
     - 候選：ERP SR26110312（統順五金企業社，2026-11-18）差 15 元，像匯費
 - B00520 2026-12-02 11,905 元，備註「TONG SHUN HARDWARE 尾款」— 不在客戶主檔
@@ -69,7 +69,7 @@ $ python skill/scripts/pending.py --profile xinhe
 | QIAN HE CONSTRUC | 千禾營造股份有限公司 | 拼音 Qian He＝千禾、Construc(tion)＝營造；加總候選指向千禾 | ❌ 不同意，先向業務確認 |
 
 ```
-$ python skill/scripts/add_alias.py --profile xinhe --customer 統順五金企業社 --alias "TONG SHUN HARDWARE"
+$ python .claude/skills/erp-recon-assistant/scripts/add_alias.py --profile xinhe --customer 統順五金企業社 --alias "TONG SHUN HARDWARE"
 ✓ 已將「TONG SHUN HARDWARE」加入 統順五金企業社 的別名（profiles/xinhe_customers.yaml）
 ```
 

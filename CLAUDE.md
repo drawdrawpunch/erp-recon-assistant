@@ -42,7 +42,7 @@ recon/clean.py               # 清理與標準化
 recon/match.py               # 比對規則
 recon/report.py              # 依模板輸出報表與稽核紀錄
 templates/                   # 報表模板
-skill/SKILL.md               # Claude Skill：欄位對應 + 例外說明
+.claude/skills/erp-recon-assistant/  # Claude Skill（SKILL.md + scripts/）：欄位對應 + 例外說明，Claude Code 會自動載入
 eval/evaluate.py             # 對照標準答案計算準確率
 tests/
 ```

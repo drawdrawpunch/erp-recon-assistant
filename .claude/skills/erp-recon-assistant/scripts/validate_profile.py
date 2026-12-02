@@ -2,7 +2,7 @@
 
 AI 提出的設定檔草稿，一定要先跑這支，結果給人看過才算數。
 
-    python skill/scripts/validate_profile.py profiles/new_company.yaml
+    python .claude/skills/erp-recon-assistant/scripts/validate_profile.py profiles/new_company.yaml
 """
 import argparse
 

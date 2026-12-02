@@ -1,6 +1,6 @@
 """把「人已經確認過」的別名寫進客戶主檔。AI 只能提議，執行這支之前必須取得使用者同意。
 
-    python skill/scripts/add_alias.py --profile xinhe --customer 統順五金企業社 --alias "TONG SHUN HARDWARE"
+    python .claude/skills/erp-recon-assistant/scripts/add_alias.py --profile xinhe --customer 統順五金企業社 --alias "TONG SHUN HARDWARE"
 
 只改對應客戶那一行的 aliases，檔案裡其他內容與註解保持原樣。
 """
