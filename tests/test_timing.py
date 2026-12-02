@@ -69,3 +69,16 @@ def test_tool_makes_no_mistakes_on_the_same_fifty(tmp_path):
     erp_ids = [r[0] for r in load_workbook(kit)["作答"].iter_rows(min_row=4, max_col=1, values_only=True) if r[0]]
     score, seconds = score_tool(erp_ids, load_truth())
     assert score.wrong == 0 and score.total == 50
+
+
+def test_minutes_cell_accepts_what_people_actually_type():
+    from timing.score import parse_minutes
+    assert [parse_minutes(x) for x in [34, "34", "34分鐘", "34 min", "1小時5分", "1.5小時", None, ""]] == \
+        [34, 34, 34, 34, 65, 90, None, None]
+
+
+def test_recorded_manual_session_scores_as_reported():
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "timing/manual_answers_2026-12-02.xlsx"
+    score, minutes, mistakes = score_manual(path, load_truth())
+    assert (score.correct, score.wrong, score.uncertain, minutes) == (37, 1, 12, 34)

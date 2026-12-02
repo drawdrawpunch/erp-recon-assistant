@@ -63,10 +63,24 @@ def judge(case_type: str, expected: frozenset, banks: frozenset, status: str) ->
     return "correct" if banks == expected else "wrong"
 
 
+def parse_minutes(value) -> float | None:
+    """接受 34、"34"、"34分鐘"、"34 min"、"1小時5分"。"""
+    if isinstance(value, (int, float)):
+        return float(value)
+    if not value:
+        return None
+    s = str(value)
+    hours = re.search(r"(\d+(?:\.\d+)?)\s*(?:小時|hr|h)", s, re.I)
+    mins = re.search(r"(\d+(?:\.\d+)?)\s*(?:分|min|m(?!s))", s, re.I)
+    if hours or mins:
+        return (float(hours.group(1)) * 60 if hours else 0) + (float(mins.group(1)) if mins else 0)
+    plain = re.search(r"\d+(?:\.\d+)?", s)
+    return float(plain.group()) if plain else None
+
+
 def score_manual(path: Path, truth) -> tuple[Score, float | None, list[str]]:
     ws = load_workbook(path, data_only=True)["作答"]
-    minutes = ws["B1"].value
-    minutes = float(minutes) if isinstance(minutes, (int, float)) or (isinstance(minutes, str) and minutes.strip()) else None
+    minutes = parse_minutes(ws["B1"].value)
     s, mistakes = Score(), []
     for erp_id, banks, status, _ in ws.iter_rows(min_row=4, max_col=4, values_only=True):
         if not erp_id:
