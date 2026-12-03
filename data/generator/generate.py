@@ -4,7 +4,9 @@
     python -m data.generator.generate                 # 公司 A（鑫和五金），輸出到 data/sample/
     python -m data.generator.generate --variant B     # 公司 B（立泰塑膠），輸出到 data/sample/variant_b/
 
-所有資料皆為虛構。同一個 variant 每次產出的內容完全相同（固定 seed）。
+所有資料皆為虛構。公司名稱、英文戶名與個人姓名都是隨機組合的虛構名稱，
+與任何真實公司或個人無關；如有雷同，純屬巧合。
+同一個 variant 每次產出的內容完全相同（固定 seed）。
 """
 from __future__ import annotations
 
